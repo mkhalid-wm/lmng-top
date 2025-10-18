@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  app:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/backend/node_modules
+    ports:
+      - "3000:3000"
+      - "1357:1357"
+    command: bash -c "npm install --force && cd backend && npm install --force && cd .. && npm start"
+    stdin_open: true
+    tty: true
